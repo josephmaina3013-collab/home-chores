@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Chores Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8f9fa;
+            --dark: #1e293b;
+            --joseph: #3b82f6;
+            --david: #8b5cf6;
+            --ruth: #ec4899;
+            --faith: #10b981;
+            --sky-blue: #87ceeb;
+        }
+        
+        body {
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* Sky Blue Background for Auth Screen */
+        .auth-background {
+            background: linear-gradient(135deg, #87ceeb 0%, #b0e0e6 50%, #e0f7ff 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .app-container {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(67, 97, 238, 0.15);
+            overflow: hidden;
+            min-height: 85vh;
+        }
+        
+        /* Auth Styles with Sky Blue Theme */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            position: relative;
+        }
+        
+        .auth-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(135, 206, 235, 0.3);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .auth-box h1 {
+            color: #1e88e5;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .auth-subtitle {
+            color: #546e7a;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(176, 224, 230, 0.3);
+            border: 1px solid rgba(135, 206, 235, 0.3);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #0277bd;
+        }
+        
+        .auth-tab.active {
+            background: #4fc3f7;
+            color: white;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1565c0;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 45px 14px 16px;
+            border: 2px solid #b3e5fc;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control:focus {
+            border-color: #29b6f6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(41, 182, 246, 0.2);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #81d4fa;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        
+        .password-toggle:hover {
+            color: #0288d1;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #29b6f6 0%, #0288d1 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(41, 182, 246, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0288d1 0%, #01579b 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(41, 182, 246, 0.4);
+        }
+        
+        /* Cloud decorations for sky theme */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.5);
+            z-index: -1;
+        }
+        
+        .cloud-1 {
+            width: 120px;
+            height: 40px;
+            top: 20%;
+            left: 10%;
+            animation: float 20s infinite linear;
+        }
+        
+        .cloud-2 {
+            width: 80px;
+            height: 30px;
+            top: 40%;
+            right: 15%;
+            animation: float 15s infinite linear reverse;
+        }
+        
+        .cloud-3 {
+            width: 100px;
+            height: 35px;
+            bottom: 30%;
+            left: 20%;
+            animation: float 25s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(20px) translateY(-10px); }
+            50% { transform: translateX(0) translateY(-20px); }
+            75% { transform: translateX(-20px) translateY(-10px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+        
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .app-header h1 {
+            font-size: 1.8rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Main Content */
+        .app-content {
+            display: flex;
+            padding: 30px;
+            gap: 30px;
+        }
+        
+        /* Children Section */
+        .children-section {
+            flex: 1;
+            max-width: 300px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .children-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .child-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 5px solid var(--joseph);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .child-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .child-card.david {
+            border-left-color: var(--david);
+        }
+        
+        .child-card.ruth {
+            border-left-color: var(--ruth);
+        }
+        
+        .child-card.faith {
+            border-left-color: var(--faith);
+        }
+        
+        .child-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .child-avatar.joseph {
+            background: var(--joseph);
+        }
+        
+        .child-avatar.david {
+            background: var(--david);
+        }
+        
+        .child-avatar.ruth {
+            background: var(--ruth);
+        }
+        
+        .child-avatar.faith {
+            background: var(--faith);
+        }
+        
+        .child-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .child-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .stats-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .remove-all-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .remove-all-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+        
+        /* Chores Section */
+        .chores-section {
+            flex: 2;
+        }
+        
+        .days-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .day-tab {
+            padding: 12px 20px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .day-tab:hover {
+            background: #e2e8f0;
+        }
+        
+        .day-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .day-tab.saturday {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .chores-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .chore-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border-top: 4px solid var(--joseph);
+            overflow: hidden;
+        }
+        
+        .chore-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chore-card.david {
+            border-top-color: var(--david);
+        }
+        
+        .chore-card.ruth {
+            border-top-color: var(--ruth);
+        }
+        
+        .chore-card.faith {
+            border-top-color: var(--faith);
+        }
+        
+        /* Tick Mark for Completed Chores */
+        .completed-tick {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 50px;
+            height: 50px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .chore-card.completed .completed-tick {
+            opacity: 1;
+        }
+        
+        .chore-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-right: 30px;
+        }
+        
+        .chore-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .chore-day {
+            background: #f1f5f9;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .chore-description {
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .chore-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chore-assigned {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .assigned-child {
+            font-weight: 600;
+        }
+        
+        .chore-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-pending:hover {
+            background: #fde68a;
+        }
+        
+        .status-completed {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .status-completed:hover {
+            background: #a7f3d0;
+        }
+        
+        /* Close/Delete Button for Chores */
+        .chore-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+        
+        .chore-close-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .add-chore-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .add-chore-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.1);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+        
+        .modal-close:hover {
+            color: var(--dark);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .app-content {
+                flex-direction: column;
+            }
+            
+            .children-section {
+                max-width: 100%;
+            }
+            
+            .children-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .child-card {
+                flex: 1;
+                min-width: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .chores-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .days-tabs {
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cloud {
+                display: none;
+            }
+        }
+        
+        .alert {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+        
+        /* Confirmation Dialog */
+        .confirmation-dialog {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .confirmation-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .confirmation-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .btn-cancel {
+            background: #e2e8f0;
+            color: var(--dark);
+        }
+        
+        .btn-cancel:hover {
+            background: #cbd5e1;
+        }
+        
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+        
+        .chore-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .complete-all-btn {
+            background: var(--success);
+            color: white;
+        }
+        
+        .complete-all-btn:hover {
+            background: #22c55e;
+            transform: translateY(-2px);
+        }
+        
+        .mark-pending-btn {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .mark-pending-btn:hover {
+            background: #eab308;
+            transform: translateY(-2px);
+        }
+        
+        /* Sun decoration */
+        .sun {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 100%);
+            border-radius: 50%;
+            top: 10%;
+            right: 10%;
+            box-shadow: 0 0 40px #ff9800;
+            z-index: -1;
+            animation: sunGlow 4s infinite alternate;
+        }
+        
+        @keyframes sunGlow {
+            0% { box-shadow: 0 0 30px #ff9800; }
+            100% { box-shadow: 0 0 50px #ff9800, 0 0 60px #ff9800; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sky Blue Background with Clouds and Sun -->
+    <div class="auth-background">
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Authentication Screen -->
+        <div class="auth-container" id="authContainer">
+            <div class="auth-box">
+                <h1>Family Chores Manager</h1>
+                <p class="auth-subtitle">Manage chores for Joseph, David, Ruth, and Faith</p>
+                
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="showAuthForm('login')">Login</div>
+                    <div class="auth-tab" onclick="showAuthForm('signup')">Sign Up</div>
+                </div>
+                
+                <div class="alert" id="authAlert"></div>
+                
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="loginPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                
+                <!-- Sign Up Form -->
+                <form class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">Family Name</label>
+                        <input type="text" id="signupName" class="form-control" placeholder="Enter your family name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                            <button type="button" class="password-toggle" id="signupPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                            <button type="button" class="password-toggle" id="confirmPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Main App (hidden initially) -->
+        <div class="app-container" id="appContainer">
+            <!-- Header -->
+            <header class="app-header">
+                <h1>Family Chores Manager</h1>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">F</div>
+                    <div>
+                        <div id="userName">Family</div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Chores Manager</div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </header>
+            
+            <!-- Main Content -->
+            <div class="app-content">
+                <!-- Children Section -->
+                <div class="children-section">
+                    <h2 class="section-title">Children</h2>
+                    <div class="children-list">
+                        <div class="child-card">
+                            <div class="child-avatar joseph">J</div>
+                            <div class="child-info">
+                                <h3>Joseph</h3>
+                                <div class="child-stats">
+                                    <span>0 chores</span>
+                                    <span>0 completed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="child-card david">
+                            <div class="child-avatar david">D</div>
+                            <div class="child-info">
+                                <h3>David</h3>
+                                <div class="child-stats">
+                                    <span>0 chores</span>
+                                    <span>0 completed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="child-card ruth">
+                            <div class="child-avatar ruth">R</div>
+                            <div class="child-info">
+                                <h3>Ruth</h3>
+                                <div class="child-stats">
+                                    <span>0 chores</span>
+                                    <span>0 completed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="child-card faith">
+                            <div class="child-avatar faith">F</div>
+                            <div class="child-info">
+                                <h3>Faith</h3>
+                                <div class="child-stats">
+                                    <span>0 chores</span>
+                                    <span>0 completed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Statistics Section -->
+                    <div class="stats-section">
+                        <div class="stats-header">
+                            <div class="stats-title">Weekly Stats</div>
+                            <button class="remove-all-btn" onclick="openRemoveAllConfirmation()">
+                                <i class="fas fa-trash-alt"></i> Remove All
+                            </button>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value" id="totalChores">0</div>
+                                <div class="stat-label">Total Chores</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="completedChores">0</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="pendingChores">9</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="completionRate">63%</div>
+                                <div class="stat-label">Completion Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chores Section -->
+                <div class="chores-section">
+                    <h2 class="section-title">Weekly Chores</h2>
+                    
+                    <div class="chore-actions">
+                        <button class="action-btn complete-all-btn" onclick="completeAllChores()">
+                            <i class="fas fa-check-circle"></i> Complete All
+                        </button>
+                        <button class="action-btn mark-pending-btn" onclick="markAllPending()">
+                            <i class="fas fa-clock"></i> Mark All Pending
+                        </button>
+                    </div>
+                    
+                    <div class="days-tabs">
+                        <div class="day-tab active" onclick="showDayChores('sunday')">Sunday</div>
+                        <div class="day-tab" onclick="showDayChores('monday')">Monday</div>
+                        <div class="day-tab" onclick="showDayChores('tuesday')">Tuesday</div>
+                        <div class="day-tab" onclick="showDayChores('wednesday')">Wednesday</div>
+                        <div class="day-tab" onclick="showDayChores('thursday')">Thursday</div>
+                        <div class="day-tab" onclick="showDayChores('friday')">Friday</div>
+                        <div class="day-tab saturday">Saturday</div>
+                    </div>
+                    
+                    <div class="chores-list" id="choresList">
+                        <!-- Chores will be loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add Chore Button -->
+            <button class="add-chore-btn" onclick="showAddChoreModal()">+</button>
+        </div>
+        
+        <!-- Add Chore Modal -->
+        <div class="modal" id="addChoreModal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <h2 style="margin-bottom: 20px; color: var(--primary);">Add New Chore</h2>
+                
+                <form id="newChoreForm">
+                    <div class="form-group">
+                        <label for="choreTitle">Chore Title</label>
+                        <input type="text" id="choreTitle" class="form-control" placeholder="e.g., Wash dishes" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="choreDescription">Description</label>
+                        <textarea id="choreDescription" class="form-control" rows="3" placeholder="Describe the chore..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assignTo">Assign To</label>
+                        <select id="assignTo" class="form-control" required>
+                            <option value="joseph">Joseph</option>
+                            <option value="david">David</option>
+                            <option value="ruth">Ruth</option>
+                            <option value="faith">Faith</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="choreDay">Day</label>
+                        <select id="choreDay" class="form-control" required>
+                            <option value="sunday">Sunday</option>
+                            <option value="monday">Monday</option>
+                            <option value="tuesday">Tuesday</option>
+                            <option value="wednesday">Wednesday</option>
+                            <option value="thursday">Thursday</option>
+                            <option value="friday">Friday</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Chore</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Confirmation Dialog -->
+        <div class="confirmation-dialog" id="confirmationDialog">
+            <div class="confirmation-content">
+                <h3 style="margin-bottom: 15px; color: var(--danger);" id="dialogTitle">Delete Chore</h3>
+                <p id="confirmationMessage">Are you sure you want to delete this chore? This action cannot be undone.</p>
+                <div class="confirmation-buttons">
+                    <button class="btn btn-cancel" onclick="cancelAction()">Cancel</button>
+                    <button class="btn btn-danger" onclick="confirmAction()">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample chore data for all days except Saturday
+        let choresData = {
+            sunday: [
+                { id: 1, title: "Clean Living Room", description: "Vacuum and dust the living room", assignedTo: "joseph", completed: true },
+                { id: 2, title: "Wash Dishes", description: "Wash all dishes after dinner", assignedTo: "david", completed: false },
+                { id: 3, title: "Water Plants", description: "Water indoor and outdoor plants", assignedTo: "ruth", completed: true },
+                { id: 4, title: "Take Out Trash", description: "Take all trash bins to curb", assignedTo: "faith", completed: true }
+            ],
+            monday: [
+                { id: 5, title: "Mop Kitchen Floor", description: "Mop and clean kitchen floor", assignedTo: "joseph", completed: true },
+                { id: 6, title: "Laundry", description: "Wash, dry and fold one load", assignedTo: "david", completed: false },
+                { id: 7, title: "Clean Bathrooms", description: "Clean both bathrooms", assignedTo: "ruth", completed: true },
+                { id: 8, title: "Dust Furniture", description: "Dust all furniture in the house", assignedTo: "faith", completed: false }
+            ],
+            tuesday: [
+                { id: 9, title: "Vacuum All Rooms", description: "Vacuum carpets in all bedrooms", assignedTo: "joseph", completed: false },
+                { id: 10, title: "Wash Windows", description: "Clean inside windows", assignedTo: "david", completed: false },
+                { id: 11, title: "Organize Bookshelf", description: "Organize books and dust shelf", assignedTo: "ruth", completed: true },
+                { id: 12, title: "Clean Refrigerator", description: "Wipe down inside of fridge", assignedTo: "faith", completed: true }
+            ],
+            wednesday: [
+                { id: 13, title: "Mow Lawn", description: "Mow front and back lawn", assignedTo: "joseph", completed: true },
+                { id: 14, title: "Clean Garage", description: "Sweep and organize garage", assignedTo: "david", completed: false },
+                { id: 15, title: "Wash Car", description: "Wash and vacuum family car", assignedTo: "ruth", completed: true },
+                { id: 16, title: "Grocery Shopping", description: "Help with grocery shopping", assignedTo: "faith", completed: true }
+            ],
+            thursday: [
+                { id: 17, title: "Clean Bedrooms", description: "Clean and organize bedrooms", assignedTo: "joseph", completed: false },
+                { id: 18, title: "Wash Pet Bowl", description: "Clean and refill pet bowls", assignedTo: "david", completed: true },
+                { id: 19, title: "Organize Closet", description: "Organize hallway closet", assignedTo: "ruth", completed: true },
+                { id: 20, title: "Cook Dinner", description: "Help prepare dinner", assignedTo: "faith", completed: false }
+            ],
+            friday: [
+                { id: 21, title: "Deep Clean Kitchen", description: "Deep clean kitchen appliances", assignedTo: "joseph", completed: true },
+                { id: 22, title: "Yard Work", description: "Weed garden and water plants", assignedTo: "david", completed: false },
+                { id: 23, title: "Change Bed Sheets", description: "Change sheets on all beds", assignedTo: "ruth", completed: true },
+                { id: 24, title: "Clean Entryway", description: "Sweep and mop entryway", assignedTo: "faith", completed: true }
+            ]
+        };
+        
+        // Current user data
+        let currentUser = null;
+        
+        // Variables for chore management
+        let choreToDelete = null;
+        let currentDay = 'sunday';
+        let actionType = ''; // 'delete', 'removeAll', 'completeAll', 'markPending'
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('familyChoresUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showApp();
+            }
+            
+            // Set up form event listeners
+            setupAuthForms();
+            setupChoreForm();
+            
+            // Setup password toggle functionality
+            setupPasswordToggles();
+            
+            // Load initial chores
+            showDayChores('sunday');
+            updateStats();
+        });
+        
+        // Password toggle functionality
+        function setupPasswordToggles() {
+            // Login password toggle
+            const loginToggle = document.getElementById('loginPasswordToggle');
+            const loginPassword = document.getElementById('loginPassword');
+            
+            loginToggle.addEventListener('click', function() {
+                const type = loginPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                loginPassword.setAttribute('type', type);
+                
+                // Toggle eye icon
+                const icon = this.querySelector('i');
+                if (type === 'text') {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+            
+            // Signup password toggle
+            const signupToggle = document.getElementById('signupPasswordToggle');
+            const signupPassword = document.getElementById('signupPassword');
+            
+            signupToggle.addEventListener('click', function() {
+                const type = signupPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                signupPassword.setAttribute('type', type);
+                
+                // Toggle eye icon
+                const icon = this.querySelector('i');
+                if (type === 'text') {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+            
+            // Confirm password toggle
+            const confirmToggle = document.getElementById('confirmPasswordToggle');
+            const confirmPassword = document.getElementById('confirmPassword');
+            
+            confirmToggle.addEventListener('click', function() {
+                const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPassword.setAttribute('type', type);
+                
+                // Toggle eye icon
+                const icon = this.querySelector('i');
+                if (type === 'text') {
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                } else {
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                }
+            });
+        }
+        
+        // Authentication functions
+        function showAuthForm(formType) {
+            // Update tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            if (formType === 'login') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+                document.getElementById('signupForm').classList.remove('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('signupForm').classList.add('active');
+                document.getElementById('loginForm').classList.remove('active');
+            }
+            
+            // Reset password fields to hidden
+            resetPasswordVisibility();
+            
+            // Clear any alerts
+            hideAlert();
+        }
+        
+        function resetPasswordVisibility() {
+            // Reset all password fields to type="password"
+            const passwordFields = document.querySelectorAll('input[type="text"][id*="Password"], input[type="text"][id*="password"]');
+            passwordFields.forEach(field => {
+                field.setAttribute('type', 'password');
+            });
+            
+            // Reset all eye icons to closed
+            const eyeIcons = document.querySelectorAll('.password-toggle i');
+            eyeIcons.forEach(icon => {
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            });
+        }
+        
+        function setupAuthForms() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                // Simple validation
+                if (!email || !password) {
+                    showAlert('Please fill in all fields', 'error');
+                    return;
+                }
+                
+                // Check if user exists
+                const users = JSON.parse(localStorage.getItem('familyChoresUsers') || '[]');
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('familyChoresUser', JSON.stringify(user));
+                    showApp();
+                    showAlert('Login successful!', 'success');
+                } else {
+                    showAlert('Invalid email or password', 'error');
+                }
+            });
+            
+            // Signup form
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                // Validation
+                if (!name || !email || !password || !confirmPassword) {
+                    showAlert('Please fill in all fields', 'error');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showAlert('Passwords do not match', 'error');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showAlert('Password must be at least 6 characters', 'error');
+                    return;
+                }
+                
+                // Check if user already exists
+                const users = JSON.parse(localStorage.getItem('familyChoresUsers') || '[]');
+                if (users.find(u => u.email === email)) {
+                    showAlert('An account with this email already exists', 'error');
+                    return;
+                }
+                
+                // Create new user
+                const newUser = {
+                    name: name,
+                    email: email,
+                    password: password,
+                    avatar: name.charAt(0).toUpperCase()
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('familyChoresUsers', JSON.stringify(users));
+                
+                // Auto login
+                currentUser = newUser;
+                localStorage.setItem('familyChoresUser', JSON.stringify(newUser));
+                
+                showApp();
+                showAlert('Account created successfully!', 'success');
+            });
+        }
+        
+        function showApp() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            
+            // Update user info
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userAvatar').textContent = currentUser.avatar;
+            }
+            
+            // Update child stats and overall stats
+            updateChildStats();
+            updateStats();
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('familyChoresUser');
+            
+            document.getElementById('appContainer').style.display = 'none';
+            document.getElementById('authContainer').style.display = 'flex';
+            
+            // Clear form fields
+            document.getElementById('loginForm').reset();
+            document.getElementById('signupForm').reset();
+            
+            // Reset password visibility
+            resetPasswordVisibility();
+            
+            showAuthForm('login');
+        }
+        
+        // Chore management functions
+        function showDayChores(day) {
+            currentDay = day;
+            
+            // Update day tabs
+            document.querySelectorAll('.day-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.day-tab').forEach(tab => {
+                if (tab.textContent.toLowerCase() === day) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Load chores for the selected day
+            const chores = choresData[day] || [];
+            const choresList = document.getElementById('choresList');
+            
+            // Clear current list
+            choresList.innerHTML = '';
+            
+            // If no chores, show empty state
+            if (chores.length === 0) {
+                const emptyState = document.createElement('div');
+                emptyState.className = 'empty-state';
+                emptyState.innerHTML = `
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>No Chores for ${day.charAt(0).toUpperCase() + day.slice(1)}</h3>
+                    <p>Add a new chore to get started!</p>
+                `;
+                choresList.appendChild(emptyState);
+                return;
+            }
+            
+            // Add each chore to the list
+            chores.forEach(chore => {
+                const childName = getChildName(chore.assignedTo);
+                const childColorClass = chore.assignedTo;
+                
+                const choreCard = document.createElement('div');
+                choreCard.className = `chore-card ${childColorClass} ${chore.completed ? 'completed' : ''}`;
+                choreCard.innerHTML = `
+                    <div class="completed-tick">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <button class="chore-close-btn" onclick="openDeleteConfirmation(${chore.id}, '${day}')">&times;</button>
+                    <div class="chore-header">
+                        <div class="chore-title">${chore.title}</div>
+                        <div class="chore-day">${day.charAt(0).toUpperCase() + day.slice(1)}</div>
+                    </div>
+                    <div class="chore-description">${chore.description}</div>
+                    <div class="chore-footer">
+                        <div class="chore-assigned">
+                            <div class="child-avatar ${childColorClass}">${childName.charAt(0)}</div>
+                            <div class="assigned-child">${childName}</div>
+                        </div>
+                        <div class="chore-status ${chore.completed ? 'status-completed' : 'status-pending'}" 
+                             onclick="toggleChoreStatus(${chore.id}, '${day}')">
+                            <i class="fas ${chore.completed ? 'fa-check-circle' : 'fa-clock'}"></i>
+                            ${chore.completed ? 'Completed' : 'Pending'}
+                        </div>
+                    </div>
+                `;
+                
+                choresList.appendChild(choreCard);
+            });
+        }
+        
+        function getChildName(childId) {
+            const children = {
+                joseph: 'Joseph',
+                david: 'David',
+                ruth: 'Ruth',
+                faith: 'Faith'
+            };
+            return children[childId] || 'Unknown';
+        }
+        
+        function toggleChoreStatus(choreId, day) {
+            // Find the chore in the data
+            const dayChores = choresData[day];
+            const choreIndex = dayChores.findIndex(chore => chore.id === choreId);
+            
+            if (choreIndex !== -1) {
+                // Toggle completion status
+                dayChores[choreIndex].completed = !dayChores[choreIndex].completed;
+                
+                // Update the display
+                showDayChores(day);
+                
+                // Update child stats and overall stats
+                updateChildStats();
+                updateStats();
+            }
+        }
+        
+        // Update overall statistics
+        function updateStats() {
+            let totalChores = 0;
+            let completedChores = 0;
+            
+            // Count all chores
+            Object.values(choresData).forEach(dayChores => {
+                totalChores += dayChores.length;
+                dayChores.forEach(chore => {
+                    if (chore.completed) {
+                        completedChores++;
+                    }
+                });
+            });
+            
+            const pendingChores = totalChores - completedChores;
+            const completionRate = totalChores > 0 ? Math.round((completedChores / totalChores) * 100) : 0;
+            
+            // Update the stats display
+            document.getElementById('totalChores').textContent = totalChores;
+            document.getElementById('completedChores').textContent = completedChores;
+            document.getElementById('pendingChores').textContent = pendingChores;
+            document.getElementById('completionRate').textContent = `${completionRate}%`;
+        }
+        
+        // Delete chore functions
+        function openDeleteConfirmation(choreId, day) {
+            // Find the chore
+            const dayChores = choresData[day];
+            const choreIndex = dayChores.findIndex(chore => chore.id === choreId);
+            
+            if (choreIndex !== -1) {
+                const chore = dayChores[choreIndex];
+                choreToDelete = { id: choreId, day: day };
+                actionType = 'delete';
+                
+                // Update confirmation message
+                document.getElementById('dialogTitle').textContent = 'Delete Chore';
+                document.getElementById('confirmationMessage').textContent = 
+                    `Are you sure you want to delete the chore "${chore.title}" assigned to ${getChildName(chore.assignedTo)}? This action cannot be undone.`;
+                
+                // Show confirmation dialog
+                document.getElementById('confirmationDialog').style.display = 'flex';
+            }
+        }
+        
+        function openRemoveAllConfirmation() {
+            actionType = 'removeAll';
+            
+            // Update confirmation message
+            document.getElementById('dialogTitle').textContent = 'Remove All Chores';
+            document.getElementById('confirmationMessage').textContent = 
+                `Are you sure you want to remove ALL chores for all days? This action will delete all chores and cannot be undone.`;
+            
+            // Show confirmation dialog
+            document.getElementById('confirmationDialog').style.display = 'flex';
+        }
+        
+        function completeAllChores() {
+            actionType = 'completeAll';
+            
+            // Update confirmation message
+            document.getElementById('dialogTitle').textContent = 'Complete All Chores';
+            document.getElementById('confirmationMessage').textContent = 
+                `Are you sure you want to mark ALL chores as completed? This will update all chores for all days.`;
+            
+            // Show confirmation dialog
+            document.getElementById('confirmationDialog').style.display = 'flex';
+        }
+        
+        function markAllPending() {
+            actionType = 'markPending';
+            
+            // Update confirmation message
+            document.getElementById('dialogTitle').textContent = 'Mark All Chores Pending';
+            document.getElementById('confirmationMessage').textContent = 
+                `Are you sure you want to mark ALL chores as pending? This will reset all chores for all days.`;
+            
+            // Show confirmation dialog
+            document.getElementById('confirmationDialog').style.display = 'flex';
+        }
+        
+        function confirmAction() {
+            if (actionType === 'delete' && choreToDelete) {
+                const { id, day } = choreToDelete;
+                
+                // Find and remove the chore
+                const dayChores = choresData[day];
+                const choreIndex = dayChores.findIndex(chore => chore.id === id);
+                
+                if (choreIndex !== -1) {
+                    // Remove the chore
+                    dayChores.splice(choreIndex, 1);
+                    
+                    // Update the display
+                    showDayChores(day);
+                    
+                    // Update child stats and overall stats
+                    updateChildStats();
+                    updateStats();
+                    
+                    // Show success message
+                    showAlert('Chore deleted successfully!', 'success');
+                }
+            } 
+            else if (actionType === 'removeAll') {
+                // Remove all chores from all days
+                Object.keys(choresData).forEach(day => {
+                    choresData[day] = [];
+                });
+                
+                // Update the display
+                showDayChores(currentDay);
+                
+                // Update child stats and overall stats
+                updateChildStats();
+                updateStats();
+                
+                // Show success message
+                showAlert('All chores removed successfully!', 'success');
+            }
+            else if (actionType === 'completeAll') {
+                // Mark all chores as completed
+                Object.values(choresData).forEach(dayChores => {
+                    dayChores.forEach(chore => {
+                        chore.completed = true;
+                    });
+                });
+                
+                // Update the display
+                showDayChores(currentDay);
+                
+                // Update child stats and overall stats
+                updateChildStats();
+                updateStats();
+                
+                // Show success message
+                showAlert('All chores marked as completed!', 'success');
+            }
+            else if (actionType === 'markPending') {
+                // Mark all chores as pending
+                Object.values(choresData).forEach(dayChores => {
+                    dayChores.forEach(chore => {
+                        chore.completed = false;
+                    });
+                });
+                
+                // Update the display
+                showDayChores(currentDay);
+                
+                // Update child stats and overall stats
+                updateChildStats();
+                updateStats();
+                
+                // Show success message
+                showAlert('All chores marked as pending!', 'success');
+            }
+            
+            // Hide confirmation dialog
+            document.getElementById('confirmationDialog').style.display = 'none';
+            choreToDelete = null;
+            actionType = '';
+        }
+        
+        function cancelAction() {
+            // Hide confirmation dialog
+            document.getElementById('confirmationDialog').style.display = 'none';
+            choreToDelete = null;
+            actionType = '';
+        }
+        
+        function updateChildStats() {
+            // Count chores for each child
+            const childStats = {
+                joseph: { total: 0, completed: 0 },
+                david: { total: 0, completed: 0 },
+                ruth: { total: 0, completed: 0 },
+                faith: { total: 0, completed: 0 }
+            };
+            
+            // Loop through all days and count chores
+            Object.values(choresData).forEach(dayChores => {
+                dayChores.forEach(chore => {
+                    childStats[chore.assignedTo].total++;
+                    if (chore.completed) {
+                        childStats[chore.assignedTo].completed++;
+                    }
+                });
+            });
+            
+            // Update the child cards
+            document.querySelectorAll('.child-card').forEach((card, index) => {
+                let childId = '';
+                if (index === 0) childId = 'joseph';
+                else if (index === 1) childId = 'david';
+                else if (index === 2) childId = 'ruth';
+                else if (index === 3) childId = 'faith';
+                
+                const stats = childStats[childId];
+                const statsElement = card.querySelector('.child-stats');
+                
+                if (statsElement) {
+                    statsElement.innerHTML = `
+                        <span>${stats.total} chores</span>
+                        <span>${stats.completed} completed</span>
+                    `;
+                }
+            });
+        }
+        
+        // Modal functions
+        function showAddChoreModal() {
+            document.getElementById('addChoreModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('addChoreModal').style.display = 'none';
+            document.getElementById('newChoreForm').reset();
+        }
+        
+        function setupChoreForm() {
+            document.getElementById('newChoreForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('choreTitle').value;
+                const description = document.getElementById('choreDescription').value;
+                const assignedTo = document.getElementById('assignTo').value;
+                const day = document.getElementById('choreDay').value;
+                
+                // Create new chore
+                const newChore = {
+                    id: Date.now(), // Simple unique ID
+                    title: title,
+                    description: description,
+                    assignedTo: assignedTo,
+                    completed: false
+                };
+                
+                // Add to the data
+                if (!choresData[day]) {
+                    choresData[day] = [];
+                }
+                
+                choresData[day].push(newChore);
+                
+                // Update the display
+                showDayChores(day);
+                
+                // Update child stats and overall stats
+                updateChildStats();
+                updateStats();
+                
+                // Close modal and reset form
+                closeModal();
+                
+                // Show success message
+                showAlert('Chore added successfully!', 'success');
+            });
+        }
+        
+        // Alert functions
+        function showAlert(message, type) {
+            const alertElement = document.getElementById('authAlert');
+            alertElement.textContent = message;
+            alertElement.className = `alert alert-${type}`;
+            alertElement.style.display = 'block';
+            
+            // Auto hide after 3 seconds
+            setTimeout(hideAlert, 3000);
+        }
+        
+        function hideAlert() {
+            const alertElement = document.getElementById('authAlert');
+            alertElement.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
